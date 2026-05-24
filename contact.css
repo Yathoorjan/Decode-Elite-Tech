@@ -1,0 +1,233 @@
+/* CONTACT SECTION */
+.contact-section{
+    padding:80px 10%;
+    background:#0f172a;
+    color:white;
+}
+
+.contact-container{
+    text-align:center;
+}
+
+.contact-container h1{
+    font-size:42px;
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.contact-text{
+    max-width:700px;
+    margin:auto;
+    color:#cbd5e1;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* CONTACT GRID */
+.contact-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.contact-card{
+    background:#1e293b;
+    padding:35px;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.contact-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(56,189,248,0.5);
+}
+
+.contact-card img{
+    width:70px;
+    margin-bottom:20px;
+}
+
+.contact-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.contact-card p{
+    color:#cbd5e1;
+}
+
+/* CONTACT FORM */
+.contact-form{
+    margin-top:70px;
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.contact-form h2{
+    margin-bottom:30px;
+    color:#22c55e;
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.contact-form textarea{
+    height:150px;
+    resize:none;
+}
+
+.contact-form button{
+    padding:15px;
+    border:none;
+    border-radius:40px;
+    background:#38bdf8;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contact-form button:hover{
+    background:#0ea5e9;
+    transform:scale(1.03);
+}
+
+/* BACK BUTTON */
+.back-home{
+    margin-top:50px;
+}
+
+.back-btn{
+    display:inline-block;
+    padding:14px 35px;
+    background:#22c55e;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#16a34a;
+    transform:scale(1.05);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .contact-container h1{
+        font-size:30px;
+    }
+
+    .contact-text{
+        font-size:16px;
+    }
+
+}
+
+
+/* Footer */
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+    color:#94a3b8;
+}
+
+.footer-social{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.footer-social a img{
+    width:35px;
+    height:35px;
+    transition:0.3s;
+    filter: brightness(0.9);
+}
+
+.footer-social a img:hover{
+    transform:scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* REVIEWS SECTION */
+.reviews-section{
+    padding:80px 10%;
+    background:#111827;
+    color:white;
+    text-align:center;
+}
+
+.reviews-section h1{
+    font-size:42px;
+    margin-bottom:50px;
+    color:#38bdf8;
+}
+
+/* REVIEW GRID */
+.reviews-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* REVIEW CARD */
+.review-card{
+    background:#1e293b;
+    padding:35px;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.review-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(56,189,248,0.5);
+}
+
+.review-card img{
+    width:90px;
+    border-radius:50%;
+    margin-bottom:20px;
+}
+
+.review-card h3{
+    margin-bottom:10px;
+    color:#22c55e;
+}
+
+.stars{
+    color:#facc15;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.review-card p{
+    color:#cbd5e1;
+    line-height:1.7;
+}

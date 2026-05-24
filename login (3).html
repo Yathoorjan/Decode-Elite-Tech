@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #0d0f14;
+      --panel:    #13161e;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #c8a96e;
+      --accent2:  #e8c98e;
+      --text:     #eae8e2;
+      --muted:    #7a7872;
+      --input-bg: #1a1d27;
+      --error:    #e07070;
+      --success:  #6ec87a;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; opacity: 0.35; }
+    .orb-1 { width: 420px; height: 420px; background: #c8a96e; top: -120px; right: -80px; }
+    .orb-2 { width: 320px; height: 320px; background: #5a7fd4; bottom: -100px; left: -60px; }
+
+    .card {
+      position: relative;
+      width: min(440px, 94vw);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 52px 44px 44px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+      animation: fadeUp 0.6s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 44px; right: 44px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Logo */
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px; display: grid; place-items: center;
+      font-size: 18px; font-weight: 700; color: #0d0f14;
+    }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; letter-spacing: 0.04em; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+    .subtitle { font-size: 0.875rem; color: var(--muted); margin-bottom: 36px; }
+
+    /* Fields */
+    .field { margin-bottom: 20px; }
+    label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .input-wrap { position: relative; }
+    .input-wrap svg.field-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: color 0.2s; }
+    input {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px 14px 13px 42px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--text);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input::placeholder { color: #44454f; }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200,169,110,0.12); }
+    .input-wrap:focus-within svg.field-icon { color: var(--accent); }
+    .toggle-pw {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: var(--muted); padding: 2px; transition: color 0.2s;
+    }
+    .toggle-pw:hover { color: var(--accent); }
+    .field-error { font-size: 0.78rem; color: var(--error); margin-top: 6px; display: none; }
+    .field.invalid input { border-color: var(--error); }
+    .field.invalid .field-error { display: block; }
+
+    /* Options row */
+    .row-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .remember { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); cursor: pointer; user-select: none; }
+    .remember input[type=checkbox] { display: none; }
+    .check-box {
+      width: 18px; height: 18px; border: 1px solid var(--border); border-radius: 5px;
+      background: var(--input-bg); display: grid; place-items: center;
+      transition: background 0.2s, border-color 0.2s; flex-shrink: 0;
+    }
+    .remember input:checked ~ .check-box { background: var(--accent); border-color: var(--accent); }
+    .check-box::after {
+      content: ''; width: 5px; height: 9px;
+      border: 2px solid #0d0f14; border-top: none; border-left: none;
+      transform: rotate(45deg) translateY(-1px); opacity: 0; transition: opacity 0.15s;
+    }
+    .remember input:checked ~ .check-box::after { opacity: 1; }
+    .forgot { font-size: 0.85rem; color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    .forgot:hover { color: var(--accent2); }
+
+    /* Buttons */
+    .btn {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0d0f14; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      font-weight: 600; letter-spacing: 0.03em; border: none; border-radius: 10px;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200,169,110,0.35); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn .btn-ripple {
+      position: absolute; border-radius: 50%; background: rgba(255,255,255,0.3);
+      width: 10px; height: 10px; transform: scale(0); opacity: 1;
+      animation: ripple 0.55s ease-out forwards; pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(30); opacity: 0; } }
+
+    /* Divider */
+    .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; color: var(--muted); font-size: 0.8rem; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Social */
+    .social-row { display: flex; gap: 12px; }
+    .social-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px; background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--accent); background: rgba(200,169,110,0.06); }
+    .social-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* User info card (shown after login) */
+    .user-panel {
+      display: none;
+      flex-direction: column; align-items: center; gap: 14px;
+      text-align: center; padding: 10px 0;
+    }
+    .user-panel.visible { display: flex; }
+    .user-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 2px solid var(--accent); object-fit: cover;
+    }
+    .user-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .user-email { font-size: 0.85rem; color: var(--muted); }
+    .btn-signout {
+      margin-top: 8px; padding: 10px 28px;
+      background: transparent; border: 1px solid var(--border);
+      border-radius: 10px; color: var(--muted); font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-signout:hover { border-color: var(--error); color: var(--error); }
+
+    /* Footer */
+    .footer { text-align: center; margin-top: 28px; font-size: 0.85rem; color: var(--muted); }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { color: var(--accent2); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1e2130; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 22px; font-size: 0.875rem; color: var(--text);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      opacity: 0; transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: var(--error); color: var(--error); }
+    .toast.success { border-color: var(--success); color: var(--success); }
+
+    /* Spinner inside button */
+    .spinner {
+      display: inline-block; width: 14px; height: 14px;
+      border: 2px solid rgba(13,15,20,0.3); border-top-color: #0d0f14;
+      border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">D</div>
+    <span class="logo-text">EliteTech Store</span>
+  </div>
+
+  <!-- ── LOGIN FORM (shown when logged out) ── -->
+  <div id="loginSection">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to continue to your account</p>
+
+    <form id="loginForm" novalidate>
+
+      <div class="field" id="field-email">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <p class="field-error">Please enter a valid email.</p>
+      </div>
+
+      <div class="field" id="field-password">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+          <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password">
+            <svg id="eyeShow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <svg id="eyeHide" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="display:none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
+          </button>
+        </div>
+        <p class="field-error">Password must be at least 6 characters.</p>
+      </div>
+
+      <div class="row-options">
+        <label class="remember">
+          <input type="checkbox" id="remember"/>
+          <span class="check-box"></span>
+          Remember me
+        </label>
+        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn" id="loginBtn">Sign In</button>
+    </form>
+
+    <div class="divider">or continue with</div>
+
+    <div class="social-row">
+      <!-- Google Sign-In -->
+      <button class="social-btn" id="googleBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Google
+      </button>
+      <!-- GitHub (placeholder) -->
+      <button class="social-btn" id="githubBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+        </svg>
+        GitHub
+      </button>
+    </div>
+
+    <p class="footer">Don't have an account? <a href="#">Create one</a></p>
+  </div>
+
+  <!-- ── USER PANEL (shown after login) ── -->
+  <div id="userSection">
+    <h1 style="margin-bottom:24px">You're in! 🎉</h1>
+    <div class="user-panel" id="userPanel">
+      <img class="user-avatar" id="userAvatar" src="" alt="avatar"/>
+      <div>
+        <p class="user-name" id="userName"></p>
+        <p class="user-email" id="userEmail"></p>
+      </div>
+      <button class="btn-signout" id="signOutBtn">Sign out</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════
+    FIREBASE  —  ES Module via CDN (no npm needed)
+    Replace the firebaseConfig values below with your
+     wn project's config from Firebase Console.
+═══════════════════════════════════════════════════ -->
+<script type="module">
+
+  // ─────────────────────────────────────────────────
+  // 🔥  FIREBASE CONFIG
+  // ─────────────────────────────────────────────────
+  const firebaseConfig = {
+    apiKey:            "AIzaSyDuVQuv2pJ70ijGRzPdRueKkcjAnd4EqZE",
+    authDomain:        "login-page-939eb.firebaseapp.com",
+    projectId:         "login-page-939eb",
+    storageBucket:     "login-page-939eb.firebasestorage.app",
+    messagingSenderId: "220669306636",
+    appId:             "1:220669306636:web:eee186c3053c5ed7650b29"
+    // measurementId removed — Analytics not needed for Auth
+  };
+  // ─────────────────────────────────────────────────
+
+  // Firebase SDK imports (CDN — no npm needed for plain HTML)
+  import { initializeApp }                        from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    GoogleAuthProvider,
+    GithubAuthProvider,
+    sendPasswordResetEmail,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // ── Init ──
+  const app      = initializeApp(firebaseConfig);
+  const auth     = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  const githubProvider = new GithubAuthProvider();
+
+  // ── DOM refs ──
+  const loginSection = document.getElementById('loginSection');
+  const userSection  = document.getElementById('userSection');
+  const userPanel    = document.getElementById('userPanel');
+  const userAvatar   = document.getElementById('userAvatar');
+  const userName     = document.getElementById('userName');
+  const userEmailEl  = document.getElementById('userEmail');
+  const loginForm    = document.getElementById('loginForm');
+  const emailInput   = document.getElementById('email');
+  const passInput    = document.getElementById('password');
+  const loginBtn     = document.getElementById('loginBtn');
+  const googleBtn    = document.getElementById('googleBtn');
+  const githubBtn    = document.getElementById('githubBtn');
+  const signOutBtn   = document.getElementById('signOutBtn');
+  const forgotLink   = document.getElementById('forgotLink');
+
+  // ── Auth state listener ──
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      showUserPanel(user);
+    } else {
+      loginSection.style.display = '';
+      userSection.style.display  = 'none';
+    }
+  });
+
+  function showUserPanel(user) {
+    loginSection.style.display = 'none';
+    userSection.style.display  = '';
+    userPanel.classList.add('visible');
+    userAvatar.src    = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=c8a96e&color=0d0f14&bold=true`;
+    userName.textContent  = user.displayName || 'User';
+    userEmailEl.textContent = user.email;
+  }
+
+  // ── Helpers ──
+  function setLoading(btn, loading, label = btn.dataset.label || 'Sign In') {
+    if (loading) {
+      btn.dataset.label = btn.textContent;
+      btn.innerHTML = `<span class="spinner"></span> Please wait…`;
+      btn.disabled = true;
+    } else {
+      btn.innerHTML = label;
+      btn.disabled = false;
+    }
+  }
+
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast', 3500);
+  }
+
+  function validate() {
+    let ok = true;
+    const ef = document.getElementById('field-email');
+    const pf = document.getElementById('field-password');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+    ef.classList.toggle('invalid', !emailOk);
+    if (!emailOk) ok = false;
+    const passOk = passInput.value.length >= 6;
+    pf.classList.toggle('invalid', !passOk);
+    if (!passOk) ok = false;
+    return ok;
+  }
+
+  function firebaseError(code) {
+    const map = {
+      'auth/user-not-found':      'No account found with this email.',
+      'auth/wrong-password':      'Incorrect password. Try again.',
+      'auth/invalid-email':       'Invalid email address.',
+      'auth/too-many-requests':   'Too many attempts. Try later.',
+      'auth/invalid-credential':  'Invalid credentials. Check email & password.',
+      'auth/popup-closed-by-user':'Sign-in popup closed. Try again.',
+      'auth/cancelled-popup-request': 'Only one popup allowed at a time.',
+    };
+    return map[code] || 'Something went wrong. Please try again.';
+  }
+
+  // ── Email / Password login ──
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    setLoading(loginBtn, true);
+    try {
+      await signInWithEmailAndPassword(auth, emailInput.value.trim(), passInput.value);
+      showToast('✓  Signed in successfully!', 'success');
+    } catch (err) {
+      showToast('✗  ' + firebaseError(err.code), 'error');
+    } finally {
+      setLoading(loginBtn, false, 'Sign In');
+    }
+  });
+
+  // ── Google Sign-In ──
+  googleBtn.addEventListener('click', async () => {
+    googleBtn.disabled = true;
+    try {
+      await signInWithPopup(auth, googleProvider);
+      showToast('✓  Signed in with Google!', 'success');
+    } catch (err) {
+      showToast('✗  ' + firebaseError(err.code), 'error');
+    } finally {
+      googleBtn.disabled = false;
+    }
+  });
+
+  // ── GitHub Sign-In ──
+  githubBtn.addEventListener('click', async () => {
+    githubBtn.disabled = true;
+    try {
+      await signInWithPopup(auth, githubProvider);
+      showToast('✓  Signed in with GitHub!', 'success');
+    } catch (err) {
+      showToast('✗  ' + firebaseError(err.code), 'error');
+    } finally {
+      githubBtn.disabled = false;
+    }
+  });
+
+  // ── Forgot password ──
+  forgotLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    if (!email) {
+      document.getElementById('field-email').classList.add('invalid');
+      showToast('✗  Enter your email first.', 'error');
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showToast('📧  Password reset email sent!', 'success');
+    } catch (err) {
+      showToast('✗  ' + firebaseError(err.code), 'error');
+    }
+  });
+
+  // ── Sign Out ──
+  signOutBtn.addEventListener('click', async () => {
+    await signOut(auth);
+    showToast('Signed out.', '');
+  });
+
+  // ── Password toggle ──
+  document.getElementById('togglePw').addEventListener('click', () => {
+    const shown = passInput.type === 'text';
+    passInput.type = shown ? 'password' : 'text';
+    document.getElementById('eyeShow').style.display = shown ? '' : 'none';
+    document.getElementById('eyeHide').style.display = shown ? 'none' : '';
+  });
+
+  // ── Ripple on login button ──
+  loginBtn.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    r.className = 'btn-ripple';
+    const rect = this.getBoundingClientRect();
+    r.style.left = (e.clientX - rect.left - 5) + 'px';
+    r.style.top  = (e.clientY - rect.top  - 5) + 'px';
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
+
+  // ── Clear errors on input ──
+  [emailInput, passInput].forEach(el => {
+    el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+  });
+
+</script>
+</body>
+</html>

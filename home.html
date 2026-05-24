@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decode Laptop Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/5969/5969282.png" alt="Logo" class="logo">
+        <div>
+            <h1>Decode Elite Tech Laptop Store</h1>
+            <p>Best Gaming & Business Laptops</p>
+        </div>
+    </div>
+</header>
+
+<!-- Nav -->
+<nav>
+    <a href="home.html">Home</a>
+    <a href="Products.html">Products</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+    
+
+    <!-- Cart -->
+    <div class="cart-icon">🛒 <span id="cartCount">0</span></div>
+
+    <!-- ── LOGIN BUTTON (shown when logged out) ── -->
+    <a href="login (3).html" class="nav-login-btn" id="navLoginBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        Login
+    </a>
+
+    <!-- ── USER AVATAR (shown after login) ── -->
+    <div class="nav-user" id="navUser">
+        <img class="nav-avatar" id="navAvatar" src="" alt="avatar"/>
+        <span class="nav-username" id="navUsername"></span>
+        <!-- dropdown -->
+        <div class="nav-dropdown">
+            <a href="#">👤 My Profile</a>
+            <a href="#">📦 My Orders</a>
+            <hr/>
+            <button class="signout-btn" id="navSignOut">🚪 Sign Out</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h2>Powerful Laptops For Everyone</h2>
+        <p>Discover the latest trending laptops with amazing performance and stylish design.</p>
+        <a href="products.html" class="shop-btn">Shop Now</a>
+    </div>
+    <div class="hero-image">
+        <img id="sliderImage"
+            src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1200&auto=format&fit=crop"
+            alt="Trending Laptop">
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1200&auto=format&fit=crop" alt="ASUS ROG">
+        <h3>ASUS ROG</h3>
+        <p>Intel i7 • RTX 4060 • 16GB RAM</p>
+        <button onclick="openProduct('ASUS ROG', products['ASUS ROG'])">Buy Now</button>
+        <!-- DISCOUNT BADGE -->
+<span class="sale-badge">20% OFF</span>
+
+<!-- PRODUCT RATING -->
+<div class="rating">
+    ⭐⭐⭐⭐⭐
+</div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop" alt="MacBook Air">
+        <h3>MacBook Air</h3>
+        <p>Apple M2 • 16GB RAM • 512GB SSD</p>
+        <button class="shop-btn" onclick="openProduct('MacBook Air', products['MacBook Air'])">Buy Now</button>
+    <!-- DISCOUNT BADGE -->
+<span class="sale-badge">20% OFF</span>
+
+<!-- PRODUCT RATING -->
+<div class="rating">
+    ⭐⭐⭐⭐⭐
+</div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1200&auto=format&fit=crop" alt="HP Pavilion">
+        <h3>HP Pavilion</h3>
+        <p>Ryzen 7 • 16GB RAM • RTX Graphics</p>
+        <button class="shop-btn" onclick="openProduct('HP Pavilion', products['HP Pavilion'])">Buy Now</button>
+    
+    <!-- DISCOUNT BADGE -->
+<span class="sale-badge">20% OFF</span>
+
+<!-- PRODUCT RATING -->
+<div class="rating">
+    ⭐⭐⭐⭐⭐
+</div>
+</div>
+
+    <!-- Cart Popup -->
+    <div id="cartBox" class="cart-box">
+        <p id="cartText">Item added to cart</p>
+        <button onclick="closeCart()">Close</button>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2 id="pName"></h2>
+            <p><b>RAM:</b> <span id="pRam"></span></p>
+            <p><b>Storage:</b> <span id="pStorage"></span></p>
+            <p><b>Processor:</b> <span id="pProcessor"></span></p>
+            <p><b>Generation:</b> <span id="pGen"></span></p>
+            <p><b>Display:</b> <span id="pDisplay"></span></p>
+            <p><b>Battery Life:</b> <span id="pBatteryLife"></span></p>
+            <p><b>Graphics:</b> <span id="pGraphics"></span></p>
+            <h3 id="pPrice" style="color:#22c55e;"></h3>
+            <div class="btn-group">
+                <button onclick="addToCart()" class="cart-btn">Add to Cart</button>
+                <button onclick="buyNow()" class="buy-btn">Buy Now</button>
+                <button onclick="closeModal()" class="close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- About Section -->
+<section class="about">
+    <h2>About Us</h2>
+    <p>DecodeElite Tech Laptop Store provides high-quality laptops for students, gamers,
+    and professionals. We focus on performance, affordability, and customer satisfaction.</p>
+</section>
+
+<!-- Contact Section -->
+<section class="contact">
+    <h2>Contact Us</h2>
+    <p>Email: jdlaptopstore@gmail.com</p>
+    <p>Phone: +94 77 123 4567</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 JD Laptop Store | All Rights Reserved</p>
+    <div class="footer-social">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733561.png" alt="LinkedIn"></a>
+    </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+    PRODUCTS + CART LOGIC
+══════════════════════════════════════════ -->
+<script>
+const products = {
+    "ASUS ROG":   { ram:"16GB", storage:"512GB SSD", processor:"Intel i7",  generation:"12th Gen",    display:"15.6 inch FHD",     batteryLife:"Up to 6 Hours",  graphics:"RTX 4060",    price:"LKR 450,000" },
+    "MacBook Air":{ ram:"16GB", storage:"512GB SSD", processor:"Apple M2",  generation:"M2 Chip",     display:"13.6 inch Retina",  batteryLife:"Up to 18 Hours", graphics:"Apple GPU",   price:"LKR 520,000" },
+    "HP Pavilion":{ ram:"16GB", storage:"1TB SSD",   processor:"Ryzen 7",   generation:"5th Gen",     display:"15.6 inch HD",      batteryLife:"Up to 8 Hours",  graphics:"AMD Radeon",  price:"LKR 380,000" }
+};
+
+let selectedProduct = "";
+let cart = 0;
+
+function openProduct(name, data){
+    selectedProduct = name;
+    document.getElementById("pName").innerText        = name;
+    document.getElementById("pRam").innerText         = data.ram;
+    document.getElementById("pStorage").innerText     = data.storage;
+    document.getElementById("pProcessor").innerText   = data.processor;
+    document.getElementById("pGen").innerText         = data.generation;
+    document.getElementById("pDisplay").innerText     = data.display || "N/A";
+    document.getElementById("pBatteryLife").innerText = data.batteryLife;
+    document.getElementById("pGraphics").innerText    = data.graphics || "N/A";
+    document.getElementById("pPrice").innerText       = data.price;
+    document.getElementById("productModal").style.display = "flex";
+}
+function closeModal(){ document.getElementById("productModal").style.display = "none"; }
+function addToCart(){ cart++; document.getElementById("cartCount").innerText = cart; alert(selectedProduct + " added to cart 🛒"); }
+function buyNow(){ alert("Proceeding to checkout for " + selectedProduct + " 💳"); }
+function closeCart(){ document.getElementById("cartBox").style.display = "none"; }
+</script>
+
+<!-- Image Slider -->
+<script>
+const images = [
+    "https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=1200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1200&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1200&auto=format&fit=crop"
+];
+let index = 0;
+const slider = document.getElementById("sliderImage");
+function showImage(i){ index = (i + images.length) % images.length; slider.src = images[index]; }
+setInterval(() => showImage(index + 1), 3000);
+let startX = 0;
+slider.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; });
+slider.addEventListener("touchend",   (e) => {
+    let diff = startX - e.changedTouches[0].clientX;
+    if(diff > 50) showImage(index + 1);
+    else if(diff < -50) showImage(index - 1);
+});
+</script>
+
+<!-- ══════════════════════════════════════════
+    FIREBASE AUTH — Navbar Login State
+══════════════════════════════════════════ -->
+<script type="module">
+    import { initializeApp }       from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut }
+                                from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey:            "AIzaSyDuVQuv2pJ70ijGRzPdRueKkcjAnd4EqZE",
+        authDomain:        "login-page-939eb.firebaseapp.com",
+        projectId:         "login-page-939eb",
+        storageBucket:     "login-page-939eb.firebasestorage.app",
+        messagingSenderId: "220669306636",
+        appId:             "1:220669306636:web:eee186c3053c5ed7650b29"
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const navLoginBtn = document.getElementById("navLoginBtn");
+    const navUser     = document.getElementById("navUser");
+    const navAvatar   = document.getElementById("navAvatar");
+    const navUsername = document.getElementById("navUsername");
+    const navSignOut  = document.getElementById("navSignOut");
+
+    // ── Watch login state ──
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            // Logged in → show avatar, hide login button
+            navLoginBtn.style.display = "none";
+            navUser.classList.add("visible");
+            navAvatar.src     = user.photoURL ||
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=6366f1&color=fff&bold=true`;
+            navUsername.textContent = user.displayName
+                ? user.displayName.split(" ")[0]   // first name only
+                : user.email.split("@")[0];
+        } else {
+            // Logged out → show login button
+            navLoginBtn.style.display = "flex";
+            navUser.classList.remove("visible");
+        }
+    });
+
+    // ── Sign Out ──
+    navSignOut.addEventListener("click", async () => {
+        await signOut(auth);
+    });
+</script>
+
+</body>
+</html>

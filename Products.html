@@ -1,0 +1,620 @@
+<header class="header">
+    <div class="logo-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/5969/5969282.png" class="logo">
+        <link rel="stylesheet" href="prodct.css">
+
+        <div class="title">
+            <h1>Decode Elite Tech Laptop Store</h1>
+            <p>Best Gaming & Business Laptops</p>
+        </div>
+    </div>
+</header>
+
+<nav class="navbar">
+
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="Products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- CART ICON -->
+    <div class="cart-icon">
+        🛒 <span id="cartCount">0</span>
+    </div>
+
+
+
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+
+    <div class="cart-header">
+        <h2>🛒 My Cart</h2>
+        <span onclick="closeCart()">✖</span>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        <p class="empty-cart">No items added</p>
+    </div>
+
+    <div class="cart-footer">
+        <h3>Total Items: <span id="sidebarCount">0</span></h3>
+        <button class="checkout-btn">
+            Proceed to Checkout
+        </button>
+    </div>
+
+</div>
+
+<!-- ── LOGIN BUTTON (shown when logged out) ── -->
+    <a href="login (3).html" class="nav-login-btn" id="navLoginBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        Login
+    </a>
+
+<!-- ── USER AVATAR (shown after login) ── -->
+    <div class="nav-user" id="navUser">
+        <img class="nav-avatar" id="navAvatar" src="" alt="avatar"/>
+        <span class="nav-username" id="navUsername"></span>
+        <!-- dropdown -->
+        <div class="nav-dropdown">
+            <a href="#">👤 My Profile</a>
+            <a href="#">📦 My Orders</a>
+            <hr/>
+            <button class="signout-btn" id="navSignOut">🚪 Sign Out</button>
+        </div>
+    </div>
+
+
+</nav>
+<div class="filter-box">
+
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('gaming')">Gaming</button>
+    <button onclick="filterProducts('business')">Business</button>
+    <button onclick="filterProducts('budget')">Budget</button>
+
+</div>
+
+
+<div class="products">
+
+<!-- 1 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302">
+<h3>ASUS ROG</h3>
+<p>i7 • 16GB • RTX 4060</p>
+<button class="buy-btn" onclick="openModal('ASUS ROG','16GB RAM','1TB SSD','Intel i7','RTX 4060','15.6 FHD','6 Hours','₹2,50,000')">Buy Now</button>
+</div>
+
+<!-- 2 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+<h3>MacBook Air M2</h3>
+<p>M2 • 16GB • Retina</p>
+<button class="buy-btn" onclick="openModal('MacBook Air M2','16GB RAM','512GB SSD','Apple M2','Integrated GPU','13.6 Retina','12 Hours','₹1,20,000')">Buy Now</button>
+</div>
+
+<!-- 3 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>MacBook Air M4</h3>
+<p>M4 • 16GB • 512GB</p>
+<button class="buy-btn" onclick="openModal('MacBook Air M4','16GB RAM','512GB SSD','Apple M4','Integrated GPU','13.6 Retina','12 Hours','₹1,50,000')">Buy Now</button>
+</div>
+
+<!-- 4 BUDGET -->
+<div class="card" data-category="budget">
+<img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed">
+<h3>Dell Inspiron</h3>
+<p>i5 • 8GB • 512GB</p>
+<button class="buy-btn" onclick="openModal('Dell Inspiron','8GB RAM','512GB SSD','Intel i5','Intel UHD','15.6 HD','5 Hours','₹65,000')">Buy Now</button>
+</div>
+
+<!-- 5 BUDGET -->
+<div class="card" data-category="budget">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>Lenovo IdeaPad</h3>
+<p>Ryzen 5 • 16GB • 1TB</p>
+<button class="buy-btn" onclick="openModal('Lenovo IdeaPad','16GB RAM','1TB HDD','Ryzen 5','Vega Graphics','15.6 FHD','6 Hours','₹70,000')">Buy Now</button>
+</div>
+
+<!-- 6 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2">
+<h3>Acer Nitro 5</h3>
+<p>i7 • RTX 3050 • 16GB</p>
+<button class="buy-btn" onclick="openModal('Acer Nitro 5','16GB RAM','512GB SSD','Intel i7','RTX 3050','15.6 FHD 144Hz','5 Hours','₹1,10,000')">Buy Now</button>
+</div>
+
+<!-- 7 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>MSI Gaming</h3>
+<p>i9 • RTX 4070 • 32GB</p>
+<button class="buy-btn" onclick="openModal('MSI Gaming','32GB RAM','1TB SSD','Intel i9','RTX 4070','17.3 FHD','4 Hours','₹2,80,000')">Buy Now</button>
+</div>
+
+<!-- 8 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+<h3>Huawei MateBook</h3>
+<p>i7 • 16GB • 512GB</p>
+<button class="buy-btn" onclick="openModal('Huawei MateBook','16GB RAM','512GB SSD','Intel i7','Intel Iris','14 FHD','8 Hours','₹95,000')">Buy Now</button>
+</div>
+
+<!-- 9 BUDGET -->
+<div class="card" data-category="budget">
+
+<img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed">
+
+<h3>HP 15s</h3>
+
+<p>Ryzen 5 • 8GB • 512GB SSD</p>
+
+<button class="buy-btn" onclick="openModal('HP 15s','8GB RAM','512GB SSD','AMD Ryzen 5','AMD Radeon Graphics','15.6 FHD','6 Hours','₹68,000')">
+Buy Now
+</button>
+
+</div>
+
+<!-- 10 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+<h3>MacBook Pro</h3>
+<p>M3 • 16GB • 1TB</p>
+<button class="buy-btn" onclick="openModal('MacBook Pro','16GB RAM','1TB SSD','Apple M3','Integrated GPU','14 Retina','15 Hours','₹2,20,000')">Buy Now</button>
+</div>
+
+<!-- 11 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7">
+<h3>ASUS ZenBook</h3>
+<p>i7 • 16GB • OLED</p>
+<button class="buy-btn" onclick="openModal('ASUS ZenBook','16GB RAM','512GB SSD','Intel i7','Intel Iris','14 OLED','9 Hours','₹1,10,000')">Buy Now</button>
+</div>
+
+<!-- 12 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+<h3>HP Envy</h3>
+<p>i7 • 16GB • 512GB</p>
+<button class="buy-btn" onclick="openModal('HP Envy','16GB RAM','512GB SSD','Intel i7','Intel Iris','13.3 FHD','8 Hours','₹1,00,000')">Buy Now</button>
+</div>
+
+<!-- 13 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>Lenovo Legion</h3>
+<p>RTX 4060 • 32GB</p>
+<button class="buy-btn" onclick="openModal('Lenovo Legion','32GB RAM','1TB SSD','Intel i7','RTX 4060','16 FHD 165Hz','6 Hours','₹1,80,000')">Buy Now</button>
+</div>
+
+<!-- 14 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302">
+<h3>Acer Aspire 7</h3>
+<p>Ryzen 5 • GTX</p>
+<button class="buy-btn" onclick="openModal('Acer Aspire 7','16GB RAM','512GB SSD','Ryzen 5','GTX 1650','15.6 FHD','6 Hours','₹75,000')">Buy Now</button>
+</div>
+
+<!-- 15 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Alienware</h3>
+<p>i9 • RTX 4080</p>
+<button class="buy-btn" onclick="openModal('Alienware','32GB RAM','1TB SSD','Intel i9','RTX 4080','17 QHD','5 Hours','₹3,50,000')">Buy Now</button>
+</div>
+
+<!-- 16 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed">
+<h3>LG Gram</h3>
+<p>i7 • Ultra Light</p>
+<button class="buy-btn" onclick="openModal('LG Gram','16GB RAM','512GB SSD','Intel i7','Intel Iris','14 FHD','10 Hours','₹1,20,000')">Buy Now</button>
+</div>
+
+<!-- 17 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+<h3>MacBook Air 15</h3>
+<p>M2 • Big Display</p>
+<button class="buy-btn" onclick="openModal('MacBook Air 15','16GB RAM','512GB SSD','Apple M2','Integrated GPU','15.3 Retina','13 Hours','₹1,40,000')">Buy Now</button>
+</div>
+
+<!-- 18 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>Dell XPS</h3>
+<p>i7 • OLED</p>
+<button class="buy-btn" onclick="openModal('Dell XPS','16GB RAM','512GB SSD','Intel i7','Intel Iris','13 OLED','10 Hours','₹1,60,000')">Buy Now</button>
+</div>
+
+<!-- 19 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7">
+<h3>ASUS TUF</h3>
+<p>RTX 3050</p>
+<button class="buy-btn" onclick="openModal('ASUS TUF','16GB RAM','512GB SSD','Intel i7','RTX 3050','15.6 FHD 144Hz','6 Hours','₹95,000')">Buy Now</button>
+</div>
+
+<!-- 20 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+<h3>Dell Latitude 7440</h3>
+<p>i7 • 16GB • Office Pro</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'Dell Latitude 7440',
+'16GB RAM',
+'512GB SSD',
+'Intel i7 13th Gen',
+'Intel Iris Xe',
+'14 FHD',
+'11 Hours',
+'₹1,45,000'
+)">
+Buy Now
+</button>
+
+</div>
+
+<!-- 21 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+<h3>Lenovo ThinkPad X1 Carbon</h3>
+<p>Business Premium</p>
+<button class="buy-btn" onclick="openModal('ThinkPad X1 Carbon','16GB RAM','512GB SSD','Intel i7','Intel Iris','14 FHD','12 Hours','₹1,80,000')">Buy Now</button>
+</div>
+
+<!-- 22 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>Lenovo Legion 5 Pro</h3>
+<p>RTX 4060 Gaming</p>
+<button class="buy-btn" onclick="openModal('Legion 5 Pro','16GB RAM','1TB SSD','Ryzen 7','RTX 4060','16 WQXGA 165Hz','6 Hours','₹1,55,000')">Buy Now</button>
+</div>
+
+<!-- 23 BUDGET -->
+<div class="card" data-category="budget">
+<img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302">
+<h3>Lenovo IdeaPad Slim 5</h3>
+<p>Thin & Light</p>
+<button class="buy-btn" onclick="openModal('IdeaPad Slim 5','16GB RAM','512GB SSD','Ryzen 5','Radeon Graphics','14 FHD','8 Hours','₹75,000')">Buy Now</button>
+</div>
+
+<!-- 24 BUSINESS -->
+<div class="card" data-category="business">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Lenovo Yoga 7i</h3>
+<p>2-in-1 Touch</p>
+<button class="buy-btn" onclick="openModal('Yoga 7i','16GB RAM','512GB SSD','Intel i7','Intel Iris','14 Touch OLED','10 Hours','₹1,20,000')">Buy Now</button>
+</div>
+
+<!-- 25 GAMING -->
+<div class="card" data-category="gaming">
+<img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7">
+<h3>Lenovo LOQ Gaming</h3>
+<p>RTX 4050 Budget Gaming</p>
+<button class="buy-btn" onclick="openModal('Lenovo LOQ','16GB RAM','512GB SSD','Intel i5','RTX 4050','15.6 FHD 144Hz','5 Hours','₹95,000')">Buy Now</button>
+</div>
+
+
+
+<!-- APPLE MACBOOK 1 - BUSINESS -->
+<div class="card" data-category="business">
+
+<img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9">
+
+<h3>MacBook Air M1</h3>
+
+<p>M1 • 8GB • 256GB SSD</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'MacBook Air M1',
+'8GB RAM',
+'256GB SSD',
+'Apple M1',
+'Integrated GPU',
+'13.3 Retina',
+'15 Hours',
+'₹95,000'
+)">
+Buy Now
+</button>
+
+</div>
+
+
+<!-- APPLE MACBOOK 2 - BUSINESS -->
+<div class="card" data-category="business">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+
+<h3>MacBook Air M2</h3>
+
+<p>M2 • 16GB • Retina</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'MacBook Air M2',
+'16GB RAM',
+'512GB SSD',
+'Apple M2',
+'Integrated GPU',
+'13.6 Retina',
+'12 Hours',
+'₹1,20,000'
+)">
+Buy Now
+</button>
+
+</div>
+
+
+<!-- APPLE MACBOOK 3 - BUSINESS -->
+<div class="card" data-category="business">
+
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80">
+
+<h3>MacBook Air M3</h3>
+
+<p>M3 • 16GB • 512GB</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'MacBook Air M3',
+'16GB RAM',
+'512GB SSD',
+'Apple M3',
+'Integrated GPU',
+'13.6 Retina',
+'14 Hours',
+'₹1,35,000'
+)">
+Buy Now
+</button>
+
+</div>
+
+
+<!-- APPLE MACBOOK 4 - BUSINESS -->
+<div class="card" data-category="business">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+<h3>MacBook Pro M3</h3>
+
+<p>M3 Pro • 18GB • 1TB SSD</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'MacBook Pro M3',
+'18GB RAM',
+'1TB SSD',
+'Apple M3 Pro',
+'Integrated GPU',
+'14 Retina XDR',
+'17 Hours',
+'₹2,20,000'
+)">
+Buy Now
+</button>
+
+</div>
+
+
+<!-- APPLE MACBOOK 5 - BUSINESS -->
+<div class="card" data-category="business">
+
+<img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9">
+
+<h3>MacBook Pro M4</h3>
+
+<p>M4 • 24GB • 1TB SSD</p>
+
+<button class="buy-btn"
+onclick="openModal(
+'MacBook Pro M4',
+'24GB RAM',
+'1TB SSD',
+'Apple M4',
+'Integrated GPU',
+'16 Retina XDR',
+'18 Hours',
+'₹2,80,000'
+)">
+Buy Now
+</button>
+
+</div>
+</div>
+
+
+
+
+<div id="productModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="pName"></h2>
+
+        <p><b>RAM:</b> <span id="pRam"></span></p>
+        <p><b>Storage:</b> <span id="pStorage"></span></p>
+        <p><b>Processor:</b> <span id="pProcessor"></span></p>
+        <p><b>Graphics:</b> <span id="pGraphics"></span></p>
+        <p><b>Display:</b> <span id="pDisplay"></span></p>
+        <p><b>Battery:</b> <span id="pBattery"></span></p>
+
+        <h3 id="pPrice" style="color:#22c55e;"></h3>
+
+        <div class="btn-group">
+            <button class="cart-btn" onclick="addToCart()">Add to Cart</button>
+            <button class="buy-btn" onclick="buyNow()">Buy Now</button>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+let cartCount = 0;
+
+/* OPEN PRODUCT MODAL */
+function openModal(name, ram, storage, processor, graphics, display, battery, price){
+
+    document.getElementById("pName").innerText = name;
+    document.getElementById("pRam").innerText = ram;
+    document.getElementById("pStorage").innerText = storage;
+    document.getElementById("pProcessor").innerText = processor;
+    document.getElementById("pGraphics").innerText = graphics;
+    document.getElementById("pDisplay").innerText = display;
+    document.getElementById("pBattery").innerText = battery;
+    document.getElementById("pPrice").innerText = price;
+
+    document.getElementById("productModal").style.display = "flex";
+}
+
+/* CLOSE MODAL */
+function closeModal(){
+    document.getElementById("productModal").style.display = "none";
+}
+
+/* AMAZON STYLE ADD TO CART */
+function addToCart(){
+
+    cartCount++;
+
+    document.getElementById("cartCount").innerText = cartCount;
+    document.getElementById("sidebarCount").innerText = cartCount;
+
+    let productName =
+    document.getElementById("pName").innerText;
+
+    let productPrice =
+    document.getElementById("pPrice").innerText;
+
+    const cartItems =
+    document.getElementById("cartItems");
+
+    /* REMOVE EMPTY TEXT */
+    if(cartItems.querySelector(".empty-cart")){
+        cartItems.innerHTML = "";
+    }
+
+    /* CREATE ITEM */
+    let item = document.createElement("div");
+
+    item.classList.add("cart-item");
+
+    item.innerHTML = `
+        <h4>${productName}</h4>
+        <p>${productPrice}</p>
+    `;
+
+    cartItems.appendChild(item);
+
+    /* OPEN SIDEBAR */
+    document.getElementById("cartSidebar")
+    .classList.add("active");
+
+    alert("Added to cart!");
+}
+
+/* BUY NOW */
+function buyNow(){
+    alert("Redirecting to payment page...");
+}
+
+/* FILTER PRODUCTS */
+function filterProducts(category){
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        let type = card.getAttribute("data-category");
+
+        if(category === "all"){
+            card.style.display = "block";
+        }
+        else if(type === category){
+            card.style.display = "block";
+        }
+        else{
+            card.style.display = "none";
+        }
+
+    });
+
+}
+
+/* OPEN CART */
+document.querySelector(".cart-icon")
+.addEventListener("click", () => {
+
+    document.getElementById("cartSidebar")
+    .classList.add("active");
+
+});
+
+/* CLOSE CART */
+function closeCart(){
+
+    document.getElementById("cartSidebar")
+    .classList.remove("active");
+
+}
+
+</script>
+</footer>
+</section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Us</h2>
+        <p>
+            DecodeElite Tech Laptop Store provides high-quality laptops for students, gamers,
+            and professionals. We focus on performance, affordability, and customer satisfaction.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>Email: jdlaptopstore@gmail.com</p>
+        <p>Phone: +94 77 123 4567</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 JD Laptop Store | All Rights Reserved</p>
+        <footer>
+
+
+
+    <!-- Social Media -->
+    <div class="footer-social">
+
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733561.png" alt="LinkedIn"></a>
+
+    </div>
+
+</footer>
+    </footer>
+    </footer>
